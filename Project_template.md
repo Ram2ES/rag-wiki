@@ -504,3 +504,17 @@
 
 ---
 
+## Задание 4. Реализация RAG-бота с техниками промптинга
+
+Информация по запуску и примеры ответов [README_BOT.md](./README_BOT.md)
+
+Запуск в docker:
+```
+# 1. Построить индекс
+docker-compose --profile tools run --rm build-index
+
+# 2. Запустить бота
+docker-compose run --rm -it rag-bot
+```
+
+## Задание 5. 
