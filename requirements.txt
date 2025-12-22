@@ -1,0 +1,23 @@
+# RAG Bot Requirements
+
+# LLM and Embeddings
+langchain
+langchain-community
+langchain-openai
+langchain-core
+langchain-text-splitters
+sentence-transformers
+openai
+
+# Vector Database
+chromadb
+
+# Document Processing
+tiktoken
+
+# Utilities
+python-dotenv
+tqdm
+
+# Testing
+pytest

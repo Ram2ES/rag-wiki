@@ -1,0 +1,7 @@
+chroma_db/*
+!chroma_db/index_metadata.json
+!chroma_db/chroma.sqlite3
+
+.venv/
+.env
+test_results/

@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  rag-bot:
+    build: .
+    container_name: nexus-rag-bot
+    env_file:
+      - .env
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./knowledge_base:/app/knowledge_base
+      - ./test_results:/app/test_results
+    stdin_open: true
+    tty: true
+    command: python rag_bot.py
+
+  build-index:
+    build: .
+    container_name: nexus-build-index
+    env_file:
+      - .env
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./knowledge_base:/app/knowledge_base
+    command: python scripts/build_index.py
+    profiles:
+      - tools
+
+  test-bot:
+    build: .
+    container_name: nexus-test-bot
+    env_file:
+      - .env
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./knowledge_base:/app/knowledge_base
+      - ./test_results:/app/test_results
+    command: python test_rag_bot.py
+    profiles:
+      - tools
